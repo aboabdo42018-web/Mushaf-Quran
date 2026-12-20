@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القرآن الكريم</title>
+<meta name="claude:search" content="مصحف إلكتروني بصفحات مصحف المدينة (٦٠٤ صفحة) بخط عثماني سميك، مع غلاف مزخرف، وشريط علوي وسفلي لكل صفحة، وبحث في الآيات، وحفظ موضع القراءة، وتظليل آيات السجدة. يعمل دون إنترنت.">
+<meta name="theme-color" content="#0a2f24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cover">
+<svg viewBox="0 0 400 820" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="pt" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 2l5 13 13-5-5 13 13 5-13 5 5 13-13-5-5 13-5-13-13 5 5-13-13-5 13-5-5-13 13 5z" fill="none" stroke="#c9a24a" stroke-opacity=".22" stroke-width=".8"/></pattern>
+<radialGradient id="bg" cx="50%" cy="48%" r="75%"><stop offset="0" stop-color="#14664b"/><stop offset="1" stop-color="#06201a"/></radialGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6a6"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a22"/></linearGradient>
+<path id="st" d="M0-100L18-70 50-86 46-50 80-40 56-14 84 12 48 20 56 56 22 46 0 74-22 46-56 56-48 20-84 12-56-14-80-40-46-50-50-86-18-70z"/>
+<path id="st8" d="M0-100L26-62 70-70 62-26 100 0 62 26 70 70 26 62 0 100-26 62-70 70-62 26-100 0-62-26-70-70-26-62z"/>
+</defs>
+<rect width="400" height="820" fill="url(#bg)"/><rect width="400" height="820" fill="url(#pt)"/>
+<rect x="34" y="34" width="332" height="752" rx="6" fill="none" stroke="url(#gd)" stroke-width="3"/>
+<rect x="44" y="44" width="312" height="732" rx="3" fill="none" stroke="url(#gd)" stroke-width="1"/>
+<g fill="none" stroke="url(#gd)" stroke-width="1.5"><path d="M44 96a52 52 0 0 0 52-52M356 96a52 52 0 0 1-52-52M44 724a52 52 0 0 1 52 52M356 724a52 52 0 0 0-52 52"/></g>
+<g transform="translate(200 410)" fill="none" stroke="url(#gd)">
+<use href="#st8" stroke-width="1.6" transform="scale(1.45)"/><use href="#st8" stroke-width="1.2" transform="rotate(22.5) scale(1.45)" opacity=".75"/>
+<circle r="112" stroke-width="3"/><circle r="105" stroke-width="1"/><circle r="92" stroke-width="2" fill="#06201a" fill-opacity=".88"/><circle r="85" stroke-width=".8"/>
+</g>
+<text x="200" y="404" text-anchor="middle" font-family="Head,serif" font-weight="700" font-size="42" fill="url(#gd)">القرآن</text>
+<text x="200" y="456" text-anchor="middle" font-family="Head,serif" font-weight="700" font-size="42" fill="url(#gd)">الكريم</text>
+<g transform="translate(200 150)" fill="none" stroke="url(#gd)" stroke-width="1.4"><use href="#st8" transform="scale(.34)"/><circle r="40"/><circle r="46" stroke-width=".8"/></g>
+<g transform="translate(200 670)" fill="none" stroke="url(#gd)" stroke-width="1.4"><use href="#st8" transform="scale(.34)"/><circle r="40"/><circle r="46" stroke-width=".8"/></g>
+</svg>
+<p id="hint">المس الشاشة للدخول</p>
+</div>
+
+<div id="app" hidden>
+<div id="tb">
+<button id="bPrev" aria-label="الصفحة السابقة">→</button>
+<button id="bIdx">الفهرس</button>
+<button id="bSrch">بحث</button>
+<button id="bMark">حفظ الموضع</button>
+<button id="bMin" aria-label="تصغير الخط">أ−</button>
+<button id="bAuto" aria-label="حجم الخط التلقائي">تلقائي</button><button id="bMax" aria-label="تكبير الخط">أ+</button>
+<button id="bNext" aria-label="الصفحة التالية">←</button>
+</div>
+<div id="frame"><div class="bar top" id="top"></div><div id="body"><div id="tx"></div></div><div class="bar bot" id="bot"></div></div>
+</div>
+
+<div class="sheet" id="sIdx" hidden><div class="sh-h"><b>الفهرس</b><button class="x">إغلاق</button></div>
+<div class="sh-b"><form id="go"><input id="goN" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم الصفحة (١–٦٠٤)"><button>اذهب</button></form>
+<button class="s" id="fzA"><span>حجم الخط: تلقائي (ملاءمة الصفحة)</span></button><h3>المواضع المحفوظة</h3><div id="bms"></div><h3>الأجزاء</h3><div id="juz"></div><h3>السور</h3><div id="sur"></div></div></div>
+
+<div class="sheet" id="sSrch" hidden><div class="sh-h"><form id="sf"><input id="q" type="search" placeholder="ابحث عن كلمة في المصحف" autocomplete="off"></form><button class="x">إغلاق</button></div>
+<div class="sh-b" id="res"></div></div>
+
+<div id="act" hidden><p id="actT"></p><div><button id="aCopy">نسخ الآية</button><button id="aShare">مشاركة</button><button id="aClose">إلغاء</button></div></div>
+<div id="toast" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
